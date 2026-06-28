@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-i18n="appName">MaskWord</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1 data-i18n="appName">MaskWord</h1>
+        <p data-i18n="optionsIntro">Xで非表示にする言葉とハイライトする言葉を1行に1つずつ入力してください。</p>
+      </header>
+
+      <section>
+        <label data-i18n="featureToggleLabel">機能</label>
+        <div class="segmented" role="group" aria-label="Feature">
+          <button id="feature-on" type="button" class="segment" data-i18n="featureOnButton">ON</button>
+          <button id="feature-off" type="button" class="segment" data-i18n="featureOffButton">OFF</button>
+        </div>
+      </section>
+
+      <section>
+        <label for="mask-words" data-i18n="maskWordsLabel">非表示ワード</label>
+        <textarea id="mask-words" spellcheck="false" placeholder="例: ネタバレ&#10;例: 見たくない言葉" data-i18n-placeholder="maskWordsPlaceholder"></textarea>
+      </section>
+
+      <section>
+        <label for="highlight-words" data-i18n="highlightWordsLabel">ハイライトワード</label>
+        <textarea id="highlight-words" spellcheck="false" placeholder="例: 重要&#10;例: あとで読む" data-i18n-placeholder="highlightWordsPlaceholder"></textarea>
+      </section>
+
+      <section>
+        <label data-i18n="engagementThresholdsLabel">反応数で非表示</label>
+        <div class="threshold-grid">
+          <label class="field-label" for="retweet-threshold">
+            <span data-i18n="retweetThresholdLabel">リポスト数</span>
+            <input id="retweet-threshold" type="number" min="0" step="1" inputmode="numeric" placeholder="0" data-i18n-placeholder="thresholdPlaceholder">
+          </label>
+          <label class="field-label" for="like-threshold">
+            <span data-i18n="likeThresholdLabel">いいね数</span>
+            <input id="like-threshold" type="number" min="0" step="1" inputmode="numeric" placeholder="0" data-i18n-placeholder="thresholdPlaceholder">
+          </label>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button id="save" type="button" data-i18n="saveButton">保存</button>
+        <button id="clear" type="button" data-i18n="clearButton">クリア</button>
+      </div>
+
+      <p id="status" role="status" aria-live="polite"></p>
+    </main>
+
+    <script src="options.js"></script>
+  </body>
+</html>

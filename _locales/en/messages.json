@@ -1,0 +1,64 @@
+{
+  "appName": {
+    "message": "MaskWord for X",
+    "description": "Extension name"
+  },
+  "appDescription": {
+    "message": "Hide or highlight X posts and messages that contain configured words.",
+    "description": "Extension description"
+  },
+  "optionsIntro": {
+    "message": "Enter words to hide or highlight on X, one word per line."
+  },
+  "featureToggleLabel": {
+    "message": "Feature"
+  },
+  "featureOnButton": {
+    "message": "ON"
+  },
+  "featureOffButton": {
+    "message": "OFF"
+  },
+  "maskWordsLabel": {
+    "message": "Hidden words"
+  },
+  "maskWordsPlaceholder": {
+    "message": "Example: spoilers\nExample: words you do not want to see"
+  },
+  "highlightWordsLabel": {
+    "message": "Highlighted words"
+  },
+  "highlightWordsPlaceholder": {
+    "message": "Example: important\nExample: read later"
+  },
+  "engagementThresholdsLabel": {
+    "message": "Hide by engagement"
+  },
+  "retweetThresholdLabel": {
+    "message": "Reposts"
+  },
+  "likeThresholdLabel": {
+    "message": "Likes"
+  },
+  "thresholdPlaceholder": {
+    "message": "Not set"
+  },
+  "saveButton": {
+    "message": "Save"
+  },
+  "clearButton": {
+    "message": "Clear"
+  },
+  "savedStatus": {
+    "message": "Saved."
+  },
+  "clearedStatus": {
+    "message": "Cleared."
+  },
+  "enabledStatus": {
+    "message": "Feature enabled."
+  },
+  "disabledStatus": {
+    "message": "Feature disabled."
+  }
+}

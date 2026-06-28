@@ -1,0 +1,64 @@
+{
+  "appName": {
+    "message": "MaskWord for X",
+    "description": "拡張機能名"
+  },
+  "appDescription": {
+    "message": "設定した言葉を含むXの投稿やメッセージを非表示またはハイライトします。",
+    "description": "拡張機能の説明"
+  },
+  "optionsIntro": {
+    "message": "Xで非表示にする言葉とハイライトする言葉を1行に1つずつ入力してください。"
+  },
+  "featureToggleLabel": {
+    "message": "機能"
+  },
+  "featureOnButton": {
+    "message": "ON"
+  },
+  "featureOffButton": {
+    "message": "OFF"
+  },
+  "maskWordsLabel": {
+    "message": "非表示ワード"
+  },
+  "maskWordsPlaceholder": {
+    "message": "例: ネタバレ\n例: 見たくない言葉"
+  },
+  "highlightWordsLabel": {
+    "message": "ハイライトワード"
+  },
+  "highlightWordsPlaceholder": {
+    "message": "例: 重要\n例: あとで読む"
+  },
+  "engagementThresholdsLabel": {
+    "message": "反応数で非表示"
+  },
+  "retweetThresholdLabel": {
+    "message": "リポスト数"
+  },
+  "likeThresholdLabel": {
+    "message": "いいね数"
+  },
+  "thresholdPlaceholder": {
+    "message": "未設定"
+  },
+  "saveButton": {
+    "message": "Save"
+  },
+  "clearButton": {
+    "message": "Clear"
+  },
+  "savedStatus": {
+    "message": "保存しました。"
+  },
+  "clearedStatus": {
+    "message": "クリアしました。"
+  },
+  "enabledStatus": {
+    "message": "機能をONにしました。"
+  },
+  "disabledStatus": {
+    "message": "機能をOFFにしました。"
+  }
+}
