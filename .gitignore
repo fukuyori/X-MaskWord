@@ -1,2 +1,4 @@
 web-ext-artifacts/
 edge-artifacts/
+chrome-artifacts/
+.DS_Store

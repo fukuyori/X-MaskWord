@@ -15,7 +15,7 @@ Firefox extension that hides or highlights X posts and messages containing confi
 - 設定した言葉と反応数のしきい値は `browser.storage.local` に保存されます。
 - 設定画面の `ON` / `OFF` ボタンで、非表示とハイライト機能全体を切り替えられます。
 - FirefoxのUI言語に応じて、日本語と英語の表示に切り替わります。
-- 拡張機能とツールバーには `icons/maskword.svg` をアイコンとして表示します。
+- 拡張機能とツールバーには `icons/maskword-*.png` をアイコンとして表示します。
 - 大文字小文字は区別せず、本文に部分一致した投稿やメッセージを非表示にします。
 - ハイライトワードは、投稿やメッセージ内の一致した文字だけを黄色で強調します。
 - 非表示ワードとハイライトワードの両方に一致した投稿やメッセージは非表示を優先します。

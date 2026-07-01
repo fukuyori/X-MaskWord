@@ -10,12 +10,11 @@
   </defs>
   <rect width="128" height="128" rx="28" fill="url(#bg)"/>
   <g filter="url(#shadow)">
-    <rect x="24" y="32" width="80" height="64" rx="14" fill="#f8fafc"/>
-    <rect x="34" y="44" width="42" height="8" rx="4" fill="#0f172a" opacity=".82"/>
-    <rect x="34" y="60" width="60" height="8" rx="4" fill="#facc15"/>
-    <rect x="34" y="76" width="28" height="8" rx="4" fill="#0f172a" opacity=".82"/>
-    <path d="M78 72c0-11 9-20 20-20v40c-11 0-20-9-20-20Z" fill="#0f172a"/>
-    <circle cx="93" cy="66" r="3.5" fill="#f8fafc"/>
-    <circle cx="93" cy="78" r="3.5" fill="#f8fafc"/>
+    <rect x="18" y="30" width="72" height="68" rx="15" fill="#f8fafc"/>
+    <rect x="30" y="43" width="42" height="8" rx="4" fill="#0f172a" opacity=".86"/>
+    <rect x="30" y="59" width="50" height="8" rx="4" fill="#facc15"/>
+    <rect x="30" y="75" width="28" height="8" rx="4" fill="#0f172a" opacity=".86"/>
+    <circle cx="90" cy="70" r="28" fill="#0f172a"/>
+    <path d="M78 54 102 86M102 54 78 86" fill="none" stroke="#f8fafc" stroke-width="9" stroke-linecap="round"/>
   </g>
 </svg>
