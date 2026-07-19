@@ -219,35 +219,88 @@
     return texts;
   }
 
-  function findMetricValue(element, testIds, labelPattern) {
-    const labelledGroupValue = Array.from(element.querySelectorAll('[role="group"][aria-label]'))
-      .map((candidate) => parseMetricNumberNearLabel(candidate.getAttribute("aria-label"), labelPattern))
-      .find((value) => value !== null);
+  function metricValuesFromLabelledText(elements, labelPattern) {
+    return elements
+      .map((candidate) => parseMetricNumberNearLabel(textFromMetricButton(candidate), labelPattern))
+      .filter((value) => value !== null);
+  }
 
-    if (labelledGroupValue !== undefined) {
-      return labelledGroupValue;
-    }
+  function highestMetricValue(values) {
+    return values.length === 0 ? null : Math.max(...values);
+  }
+
+  function findMetricValue(element, testIds, labelPattern) {
+    const values = [];
+    const labelledGroups = Array.from(element.querySelectorAll('[role="group"][aria-label]')).filter(
+      (candidate) => labelPattern.test(candidate.getAttribute("aria-label") || "")
+    );
+    values.push(...metricValuesFromLabelledText(labelledGroups, labelPattern));
 
     const selector = testIds.map((testId) => `[data-testid="${testId}"]`).join(",");
-    const button = selector ? element.querySelector(selector) : null;
-    const buttonValue = metricTextsNearButton(button, element)
-      .map(parseMetricNumber)
-      .find((value) => value !== null);
+    const buttons = selector ? Array.from(element.querySelectorAll(selector)) : [];
 
-    if (buttonValue !== undefined) {
-      return buttonValue;
+    buttons.forEach((button) => {
+      values.push(
+        ...metricTextsNearButton(button, element)
+          .map((text) => parseMetricNumberNearLabel(text, labelPattern) ?? parseMetricNumber(text))
+          .filter((value) => value !== null)
+      );
+    });
+
+    const labelledElements = Array.from(element.querySelectorAll("[aria-label], [title]")).filter(
+      (candidate) =>
+        labelPattern.test(candidate.getAttribute("aria-label") || "") ||
+        labelPattern.test(candidate.getAttribute("title") || "")
+    );
+    values.push(...metricValuesFromLabelledText(labelledElements, labelPattern));
+
+    return highestMetricValue(values);
+  }
+
+  function engagementLabelPattern(labels) {
+    return new RegExp(labels.join("|"), "i");
+  }
+
+  function isRetweetCountOverThreshold(element) {
+    if (retweetThreshold === 0) {
+      return false;
     }
 
-    const labelledValue = Array.from(element.querySelectorAll("[aria-label], [title]"))
-      .filter(
-        (candidate) =>
-          labelPattern.test(candidate.getAttribute("aria-label") || "") ||
-          labelPattern.test(candidate.getAttribute("title") || "")
-      )
-      .map((candidate) => parseMetricNumberNearLabel(textFromMetricButton(candidate), labelPattern))
-      .find((value) => value !== null);
+    // Keep posts the current user has reposted visible. Otherwise X changes
+    // `retweet` to `unretweet` after the click and the observer can hide the
+    // post while the user is interacting with it.
+    if (element.querySelector('[data-testid="unretweet"]')) {
+      return false;
+    }
 
-    return labelledValue === undefined ? null : labelledValue;
+    const retweetCount = findMetricValue(
+      element,
+      ["retweet", "unretweet"],
+      engagementLabelPattern(["repost", "retweet", "リポスト", "リツイート"])
+    );
+
+    return retweetCount !== null && retweetCount >= retweetThreshold;
+  }
+
+  function isLikeCountOverThreshold(element) {
+    if (likeThreshold === 0) {
+      return false;
+    }
+
+    // Keep posts the current user has liked visible. Otherwise X changes
+    // `like` to `unlike` after the click and the observer can hide the post
+    // while the user is interacting with it.
+    if (element.querySelector('[data-testid="unlike"]')) {
+      return false;
+    }
+
+    const likeCount = findMetricValue(
+      element,
+      ["like", "unlike"],
+      engagementLabelPattern(["like", "いいね"])
+    );
+
+    return likeCount !== null && likeCount >= likeThreshold;
   }
 
   function visibleMessageContainers(element) {
@@ -291,27 +344,7 @@
   }
 
   function exceedsEngagementThreshold(element) {
-    if (retweetThreshold > 0) {
-      const retweetCount = findMetricValue(
-        element,
-        ["retweet", "unretweet"],
-        /(repost|retweet|リポスト)/i
-      );
-
-      if (retweetCount !== null && retweetCount >= retweetThreshold) {
-        return true;
-      }
-    }
-
-    if (likeThreshold > 0) {
-      const likeCount = findMetricValue(element, ["like", "unlike"], /(like|いいね)/i);
-
-      if (likeCount !== null && likeCount >= likeThreshold) {
-        return true;
-      }
-    }
-
-    return false;
+    return isRetweetCountOverThreshold(element) || isLikeCountOverThreshold(element);
   }
 
   function nextHighlightMatch(text, startIndex) {
