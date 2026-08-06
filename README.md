@@ -2,6 +2,11 @@
 
 Firefox extension that hides or highlights X posts and messages containing configured words or engagement counts.
 
+## インストール
+
+- Edge / Chrome: [Chrome ウェブストア](https://chromewebstore.google.com/detail/najhonbfipnplmkeoakfbellfgmnciio?utm_source=item-share-cb)
+- Firefox: [Firefox Browser Add-ons](https://addons.mozilla.org/sl/firefox/addon/maskword-for-x/)
+
 ## ローカルで試す
 
 1. Firefoxで `about:debugging#/runtime/this-firefox` を開く。
